@@ -10,18 +10,28 @@ public class CreateAssetBundles
 	static void BuildAllAssetBundles ()
 	{
 		// Bring up save panel
-		string path = EditorUtility.SaveFilePanel("Save Resource", "", "New Resource", "unity3d");
-		
-		var opts = BuildAssetBundleOptions.DeterministicAssetBundle | BuildAssetBundleOptions.ForceRebuildAssetBundle | BuildAssetBundleOptions.CollectDependencies;
-		BuildTarget[] platforms = { BuildTarget.StandaloneWindows, BuildTarget.StandaloneOSX, BuildTarget.StandaloneLinux };
+		string path = EditorUtility.SaveFolderPanel("Save Resource", "**", "Shaders");
+		string bundleName = "VertexColorMapEmissive.unity3d";
+		var opts = BuildAssetBundleOptions.ForceRebuildAssetBundle;
+		BuildTarget[] platforms = { BuildTarget.StandaloneWindows64, BuildTarget.StandaloneOSX, BuildTarget.StandaloneLinux64 };
 		string[] platformExts = { "-windows", "-macosx", "-linux" };
+        
+		Object[] selection = Selection.GetFiltered(typeof(Object), SelectionMode.Assets);
+		string[] assetNames = new string[selection.Length];
+		for (int i = 0; i < selection.Length; i++)
+		{
+            string assetPath = AssetDatabase.GetAssetPath(selection[i]);
+            string fileName = Path.GetFileName(assetPath); 
+			assetNames[i] = "Assets/" + fileName;
+		}
 
 		for (var i = 0; i < platforms.Length; ++i)
 		{
-			// Build the resource file from the active selection.
-            Object[] selection = Selection.GetFiltered(typeof(Object), SelectionMode.Assets);
-            BuildPipeline.BuildAssetBundle(Selection.activeObject, selection, path.Replace(".unity3d", platformExts[i] + ".unity3d"), opts, platforms[i]);
-			Selection.objects = selection;
+			AssetBundleBuild[] buildMap = new AssetBundleBuild[1];
+    		buildMap[0].assetBundleName = bundleName.Replace(".unity3d", platformExts[i] + ".unity3d");
+    		buildMap[0].assetNames = assetNames;
+            BuildPipeline.BuildAssetBundles(path, buildMap, opts, platforms[i]);
 		}
+		Selection.objects = selection;
 	}
 }

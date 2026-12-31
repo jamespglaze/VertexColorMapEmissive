@@ -1,0 +1,9 @@
+﻿{
+  "NAME": "VertexColorMapEmissive",
+  "URL": "https://github.com/jamespglaze/VertexColorMapEmissive/releases/latest/download/VertexColorMapEmissive.version",
+  "DOWNLOAD": "https://github.com/jamespglaze/VertexColorMapEmissive/releases/latest",
+  "VERSION": "1.1.2",
+  "KSP_VERSION": "1.13",
+  "KSP_VERSION_MIN": "1.8",
+  "KSP_VERSION_MAX": "1.13"
+}
