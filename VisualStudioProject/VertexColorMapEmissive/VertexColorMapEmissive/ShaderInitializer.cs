@@ -9,7 +9,11 @@ namespace VertexColorMapEmissive
         {
             void Awake()
             {
+#if KSP_RETOOLED
+                ShaderLoader.LoadAssetBundle("001_DuckweedUtils/VertexColorMapEmissive/Shaders", "VertexColorMapEmissive.zRetooled");
+#else
                 ShaderLoader.LoadAssetBundle("001_DuckweedUtils/VertexColorMapEmissive/Shaders", "VertexColorMapEmissive");
+#endif
             }
         }
 }

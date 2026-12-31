@@ -1,11 +1,10 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
-  <Import Project="..\packages\KSPBuildTools.0.0.3\build\KSPBuildTools.props"
-    Condition="Exists('..\packages\KSPBuildTools.0.0.3\build\KSPBuildTools.props')" />
-  <Import Project="..\packages\JsonPoke.1.2.0\build\JsonPoke.props"
-    Condition="Exists('..\packages\JsonPoke.1.2.0\build\JsonPoke.props')" />
-  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props"
-    Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <Import Project="..\packages\KSP1Retooled.BuildTools.2.0.4\build\KSP1Retooled.BuildTools.props" Condition="Exists('..\packages\KSP1Retooled.BuildTools.2.0.4\build\KSP1Retooled.BuildTools.props')" />
+  <Import Project="..\packages\KSP1Retooled.BuildTools.2.0.4\build\KSP1Retooled.BuildTools.targets" Condition="Exists('..\packages\KSP1Retooled.BuildTools.2.0.4\build\KSP1Retooled.BuildTools.targets')" />
+  <Import Project="..\packages\JsonPoke.1.2.0\build\JsonPoke.props" Condition="Exists('..\packages\JsonPoke.1.2.0\build\JsonPoke.props')" />
+  <Import Project="..\packages\JsonPoke.1.2.0\build\JsonPoke.targets" Condition="Exists('..\packages\JsonPoke.1.2.0\build\JsonPoke.targets')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
   <PropertyGroup>
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
     <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
@@ -23,7 +22,7 @@
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <DebugSymbols>true</DebugSymbols>
-    <DebugType>full</DebugType>
+    <DebugType>portable</DebugType>
     <Optimize>false</Optimize>
     <OutputPath>bin\Debug\</OutputPath>
     <DefineConstants>DEBUG;TRACE</DefineConstants>
@@ -40,11 +39,10 @@
     <PlatformTarget>AnyCPU</PlatformTarget>
   </PropertyGroup>
   <PropertyGroup>
-    <RepoRootPath>$(MSBuildThisFileDirectory)\..</RepoRootPath>
-    <BinariesOutputRelativePath>../../GameData/001_DuckweedUtils/$(SolutionName)</BinariesOutputRelativePath>
-    <CKANCompatibleVersions>1.12 1.11 1.10 1.9 1.8</CKANCompatibleVersions>
-    <GenerateKSPAssemblyAttribute>true</GenerateKSPAssemblyAttribute>
-    <GenerateKSPAssemblyDependencyAttributes>true</GenerateKSPAssemblyDependencyAttributes>
+    <KSPBT_ModRoot>$(MSBuildProjectDirectory)/../../../GameData/001_DuckweedUtils/VertexColorMapEmissive/</KSPBT_ModRoot>
+    <KSPBT_CKANCompatibleVersions>1.12 1.11 1.10 1.9 1.8</KSPBT_CKANCompatibleVersions>
+    <KSPBT_GenerateAssemblyAttribute>true</KSPBT_GenerateAssemblyAttribute>
+    <KSPBT_GenerateDependencyAttributes>true</KSPBT_GenerateDependencyAttributes>
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="PQSMod_VertexColorMapEmissive.cs" />
@@ -56,29 +54,15 @@
   <ItemGroup>
     <None Include="packages.config" />
   </ItemGroup>
-  <!-- Version Files -->
   <ItemGroup>
-    <KSPVersionFile Include="VertexColorMapEmissive.version">
-      <Destination>$(RepoRootPath)/../../GameData/001_DuckweedUtils/VertexColorMapEmissive/VertexColorMapEmissive.version</Destination>
-      <URL>https://github.com/jamespglaze/VertexColorMapEmissive/releases/latest/download/VertexColorMapEmissive.version</URL>
-      <Download>https://github.com/jamespglaze/VertexColorMapEmissive/releases/latest</Download>
-    </KSPVersionFile>
-  </ItemGroup>
-  <ItemGroup>
-    <Reference Include="Kopernicus">
-      <HintPath>$(KSPRoot)\GameData\Kopernicus\Plugins\Kopernicus.dll</HintPath>
+    <ModReference Include="Kopernicus">
+      <DLLPath>GameData\Kopernicus\Plugins\Kopernicus.dll</DLLPath>
       <CKANIdentifier>Kopernicus</CKANIdentifier>
-      <KSPAssemblyName>Kopernicus</KSPAssemblyName>
-      <KSPAssemblyVersion>0.0.0</KSPAssemblyVersion>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="Kopernicus.Parser">
-      <HintPath>$(KSPRoot)\GameData\Kopernicus\Plugins\Kopernicus.Parser.dll</HintPath>
+    </ModReference>
+    <ModReference Include="Kopernicus.Parser">
+      <DLLPath>GameData\Kopernicus\Plugins\Kopernicus.Parser.dll</DLLPath>
       <CKANIdentifier>Kopernicus</CKANIdentifier>
-      <KSPAssemblyName>Kopernicus</KSPAssemblyName>
-      <KSPAssemblyVersion>0.0.0</KSPAssemblyVersion>
-      <Private>False</Private>
-    </Reference>
+    </ModReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
@@ -87,17 +71,17 @@
         NuGet Package Restore to download them. For more information, see
         http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
     </PropertyGroup>
-    <Error Condition="!Exists('..\packages\JsonPoke.1.2.0\build\JsonPoke.props')"
-      Text="$([System.String]::Format('$(ErrorText)', '..\packages\JsonPoke.1.2.0\build\JsonPoke.props'))" />
-    <Error Condition="!Exists('..\packages\JsonPoke.1.2.0\build\JsonPoke.targets')"
-      Text="$([System.String]::Format('$(ErrorText)', '..\packages\JsonPoke.1.2.0\build\JsonPoke.targets'))" />
-    <Error Condition="!Exists('..\packages\KSPBuildTools.0.0.3\build\KSPBuildTools.props')"
-      Text="$([System.String]::Format('$(ErrorText)', '..\packages\KSPBuildTools.0.0.3\build\KSPBuildTools.props'))" />
-    <Error Condition="!Exists('..\packages\KSPBuildTools.0.0.3\build\KSPBuildTools.targets')"
-      Text="$([System.String]::Format('$(ErrorText)', '..\packages\KSPBuildTools.0.0.3\build\KSPBuildTools.targets'))" />
+    <Error Condition="!Exists('..\packages\JsonPoke.1.2.0\build\JsonPoke.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\JsonPoke.1.2.0\build\JsonPoke.props'))" />
+    <Error Condition="!Exists('..\packages\JsonPoke.1.2.0\build\JsonPoke.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\JsonPoke.1.2.0\build\JsonPoke.targets'))" />
+    <Error Condition="!Exists('..\packages\KSP1Retooled.BuildTools.2.0.4\build\KSP1Retooled.BuildTools.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\KSP1Retooled.BuildTools.2.0.4\build\KSP1Retooled.BuildTools.props'))" />
+    <Error Condition="!Exists('..\packages\KSP1Retooled.BuildTools.2.0.4\build\KSP1Retooled.BuildTools.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\KSP1Retooled.BuildTools.2.0.4\build\KSP1Retooled.BuildTools.targets'))" />
   </Target>
-  <Import Project="..\packages\JsonPoke.1.2.0\build\JsonPoke.targets"
-    Condition="Exists('..\packages\JsonPoke.1.2.0\build\JsonPoke.targets')" />
-  <Import Project="..\packages\KSPBuildTools.0.0.3\build\KSPBuildTools.targets"
-    Condition="Exists('..\packages\KSPBuildTools.0.0.3\build\KSPBuildTools.targets')" />
+  <Target Name="DeployVertexColorMapEmissiveToKSP" AfterTargets="Build">
+    <PropertyGroup>
+      <KSPModDeployDirectory>$(KSPBT_GameRoot)\GameData\001_DuckweedUtils\VertexColorMapEmissive</KSPModDeployDirectory>
+    </PropertyGroup>
+    <MakeDir Directories="$(KSPModDeployDirectory)" />
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(KSPModDeployDirectory)" />
+    <Copy SourceFiles="$(TargetDir)$(TargetName).pdb" DestinationFolder="$(KSPModDeployDirectory)" Condition="Exists('$(TargetDir)$(TargetName).pdb')" />
+  </Target>
 </Project>
